@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="hi-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GitHub Opener</title>
+<meta name="claude:search" content="GitHub Opener takes a public GitHub repository link and offers ways to read, edit or run it in the browser without downloading or forking. Plain light or dark page with one address box, in Hinglish.">
+<style>
+:root{color-scheme:light;--bg:#eef2f7;--card:#fff;--ink:#14213d;--mute:#52607a;--line:#c5cede;--go:#1f5eff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#101828;--card:#192338;--ink:#eaf0fb;--mute:#a5b2cc;--line:#34425f;--go:#86a8ff}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#101828;--card:#192338;--ink:#eaf0fb;--mute:#a5b2cc;--line:#34425f;--go:#86a8ff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,sans-serif}
+main{max-width:40rem;margin:auto;padding:3rem 1rem}
+h1{font-size:clamp(2rem,8vw,3rem);margin:0 0 .25rem;letter-spacing:-.02em}
+p{color:var(--mute);margin:.25rem 0 1.5rem}
+input{width:100%;font:1.05rem ui-monospace,monospace;padding:1rem;border:2px solid var(--go);border-radius:8px;background:var(--card);color:var(--ink)}
+#msg{margin:.6rem 0 1.5rem;min-height:1.5em;overflow-wrap:anywhere}
+ul{list-style:none;padding:0;margin:0;border-top:1px solid var(--line)}
+li a{display:block;padding:1rem .25rem;border-bottom:1px solid var(--line);color:var(--go);text-decoration:none;font-weight:600}
+li a span{display:block;color:var(--mute);font-weight:400;font-size:.9rem}
+li a[aria-disabled]{opacity:.45}
+a:focus-visible,input:focus-visible{outline:3px solid var(--go);outline-offset:2px}
+</style>
+</head>
+<body>
+<main>
+<h1>GitHub Opener</h1>
+<p>Public repo ka link daalo aur use browser mein hi kholo. Download ya fork ki zaroorat nahi.</p>
+<input id="repo" aria-label="GitHub repo link" placeholder="github.com/owner/repo" autocomplete="off" autocapitalize="off" spellcheck="false">
+<p id="msg" role="status">Link ya sirf owner/repo likho.</p>
+<ul>
+<li><a data-u="https://github1s.com/">Code padho<span>github1s: VS Code jaisa view, bina login</span></a></li>
+<li><a data-u="https://github.dev/">Editor mein kholo<span>github.dev: GitHub login chahiye</span></a></li>
+<li><a data-u="https://stackblitz.com/github/">Website project chalao<span>StackBlitz: JavaScript / web projects ke liye</span></a></li>
+<li><a data-u="https://codesandbox.io/p/github/">Sandbox mein chalao<span>CodeSandbox: login maang sakta hai</span></a></li>
+<li><a data-u="https://codespaces.new/">Poora computer jaisa setup<span>GitHub Codespaces: login chahiye, free limit hoti hai</span></a></li>
+</ul>
+</main>
+<script>
+var box=document.getElementById('repo'),msg=document.getElementById('msg'),links=document.querySelectorAll('[data-u]');
+function parse(v){
+  v=v.trim().replace(/^git@github\.com:/i,'').replace(/^(https?:\/\/)?(www\.)?github\.com\//i,'').split(/[?#]/)[0];
+  var p=v.split('/'),o=p[0],r=(p[1]||'').replace(/\.git$/i,'');
+  return /^[A-Za-z0-9-]+$/.test(o)&&/^[\w.-]+$/.test(r)&&!/^\.+$/.test(r)?o+'/'+r:null;
+}
+function update(){
+  var repo=parse(box.value);
+  links.forEach(function(a){
+    if(repo){a.href=a.dataset.u+repo;a.target='_blank';a.rel='noopener';a.removeAttribute('aria-disabled')}
+    else{a.removeAttribute('href');a.setAttribute('aria-disabled','true')}
+  });
+  msg.textContent=repo?'Ready: '+repo+'. Neeche se ek option chuno.':box.value.trim()?'Yeh repo link sahi nahi lag raha. Aise likho: owner/repo':'Link ya sirf owner/repo likho.';
+}
+box.addEventListener('input',update);update();
+</script>
+</body>
+</html>
